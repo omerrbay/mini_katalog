@@ -2,11 +2,6 @@ import 'package:flutter/foundation.dart';
 
 import '../models/product.dart';
 
-/// Basit sepet simülasyonu.
-///
-/// Flutter'ın kendi [ChangeNotifier] sınıfı kullanılır. Sepet değiştiğinde
-/// [notifyListeners] çağrılır ve [ListenableBuilder] ile dinleyen
-/// widget'lar yeniden çizilir.
 class Cart extends ChangeNotifier {
   final List<Product> _items = [];
 
@@ -30,5 +25,4 @@ class Cart extends ChangeNotifier {
   }
 }
 
-/// Uygulama genelinde kullanılan tek sepet örneği.
 final Cart cart = Cart();

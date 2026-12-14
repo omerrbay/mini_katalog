@@ -4,7 +4,6 @@ import '../models/product.dart';
 import '../theme/app_theme.dart';
 import 'product_image.dart';
 
-/// GridView içinde gösterilen ürün kartı.
 class ProductCard extends StatelessWidget {
   final Product product;
   final VoidCallback onTap;

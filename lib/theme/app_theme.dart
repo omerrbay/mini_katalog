@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Uygulamanın basit, sade teması.
 class AppTheme {
   static const Color primary = Color(0xFF111111);
   static const Color accent = Color(0xFF2563EB);
@@ -46,8 +45,7 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
-          textStyle:
-              const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
       ),
     );

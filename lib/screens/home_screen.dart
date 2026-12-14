@@ -7,7 +7,6 @@ import '../theme/app_theme.dart';
 import '../widgets/cart_button.dart';
 import '../widgets/product_card.dart';
 
-/// Ana sayfa: başlık, arama, banner ve ürün grid'i.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -38,7 +37,6 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  /// Arama metnine göre filtrelenmiş ürünler.
   List<Product> get _filteredProducts {
     final q = _query.trim().toLowerCase();
     if (q.isEmpty) return _products;
@@ -99,7 +97,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  /// Banner: ağdan yüklenir, olmazsa asset içindeki görsel kullanılır.
   Widget _buildBanner() {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
@@ -134,7 +131,6 @@ class _HomeScreenState extends State<HomeScreen> {
         final product = products[index];
         return ProductCard(
           product: product,
-          // Ürün, detay sayfasına route argument olarak gönderilir.
           onTap: () => Navigator.pushNamed(
             context,
             AppRoutes.detail,

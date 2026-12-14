@@ -6,7 +6,6 @@ import '../theme/app_theme.dart';
 import '../widgets/cart_button.dart';
 import '../widgets/product_image.dart';
 
-/// Ürün detay sayfası. Ürün, route argument olarak gelir.
 class ProductDetailScreen extends StatelessWidget {
   final Product product;
 
@@ -68,8 +67,8 @@ class ProductDetailScreen extends StatelessWidget {
                 if (product.specs.isNotEmpty) ...[
                   const SizedBox(height: 22),
                   const Text('Özellikler',
-                      style: TextStyle(
-                          fontSize: 17, fontWeight: FontWeight.w700)),
+                      style:
+                          TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 10),
                   Wrap(
                     spacing: 8,

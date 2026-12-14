@@ -25,7 +25,6 @@ class MiniKatalogApp extends StatelessWidget {
     );
   }
 
-  /// Named route'ları ve route argument'larını yöneten fonksiyon.
   static Route<dynamic> _onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
       case AppRoutes.home:
@@ -34,7 +33,6 @@ class MiniKatalogApp extends StatelessWidget {
           settings: settings,
         );
       case AppRoutes.detail:
-        // Detay sayfasına ürün, route argument olarak taşınır.
         final product = settings.arguments as Product;
         return MaterialPageRoute(
           builder: (_) => ProductDetailScreen(product: product),

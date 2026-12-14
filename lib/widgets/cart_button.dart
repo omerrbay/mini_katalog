@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../routes.dart';
 
-/// Sepet sayfasını açan ikon butonu.
 class CartButton extends StatelessWidget {
   const CartButton({super.key});
 

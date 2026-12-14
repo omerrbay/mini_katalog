@@ -1,6 +1,3 @@
-/// Ürün veri modeli.
-///
-/// JSON verisi (assets/data/products.json) bu sınıfa dönüştürülür.
 class Product {
   final int id;
   final String name;
@@ -22,7 +19,6 @@ class Product {
     this.specs = const {},
   });
 
-  /// JSON (Map) -> Product
   factory Product.fromJson(Map<String, dynamic> json) {
     final rawSpecs = json['specs'];
     return Product(
@@ -39,7 +35,6 @@ class Product {
     );
   }
 
-  /// Product -> JSON (Map)
   Map<String, dynamic> toJson() => {
         'id': id,
         'name': name,

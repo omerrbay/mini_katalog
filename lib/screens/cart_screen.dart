@@ -4,7 +4,6 @@ import '../state/cart.dart';
 import '../theme/app_theme.dart';
 import '../widgets/product_image.dart';
 
-/// Sepet sayfası (simülasyon).
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
 
@@ -12,7 +11,6 @@ class CartScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Sepet'), titleSpacing: 0),
-      // Sepet değiştikçe sayfa yeniden çizilir.
       body: ListenableBuilder(
         listenable: cart,
         builder: (context, _) {
@@ -25,8 +23,8 @@ class CartScreen extends StatelessWidget {
                       size: 56, color: AppTheme.muted),
                   SizedBox(height: 12),
                   Text('Sepetin boş',
-                      style: TextStyle(
-                          fontSize: 17, fontWeight: FontWeight.w700)),
+                      style:
+                          TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
                 ],
               ),
             );

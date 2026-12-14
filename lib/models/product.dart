@@ -6,7 +6,7 @@ class Product {
   final String name;
   final String tagline;
   final String description;
-  final String price; // API'den gelen ham fiyat metni, ör. "$1,299"
+  final String price;
   final String currency;
   final String image;
   final Map<String, String> specs;
@@ -30,7 +30,7 @@ class Product {
       name: json['name'] as String? ?? '',
       tagline: json['tagline'] as String? ?? '',
       description: json['description'] as String? ?? '',
-      price: json['price'] as String? ?? '\$0',
+      price: json['price'] as String? ?? '',
       currency: json['currency'] as String? ?? 'USD',
       image: json['image'] as String? ?? '',
       specs: rawSpecs is Map
@@ -50,19 +50,4 @@ class Product {
         'image': image,
         'specs': specs,
       };
-
-  /// "$2,499" gibi bir metni hesaplamada kullanılabilecek sayıya çevirir.
-  double get priceValue =>
-      double.tryParse(price.replaceAll(RegExp(r'[^0-9.]'), '')) ?? 0;
-
-  /// Ürün adından basit bir kategori çıkarır (filtreleme için).
-  String get category {
-    final n = name.toLowerCase();
-    if (n.startsWith('iphone')) return 'iPhone';
-    if (n.startsWith('macbook') || n.startsWith('imac')) return 'Mac';
-    if (n.startsWith('ipad')) return 'iPad';
-    if (n.contains('watch')) return 'Watch';
-    if (n.startsWith('airpods') || n.startsWith('homepod')) return 'Ses';
-    return 'Diğer';
-  }
 }

@@ -27,12 +27,7 @@ class ProductCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(
-              child: Hero(
-                tag: 'product-${product.id}',
-                child: ProductImage(url: product.image),
-              ),
-            ),
+            Expanded(child: ProductImage(url: product.image)),
             Padding(
               padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
               child: Column(

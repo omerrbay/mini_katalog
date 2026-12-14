@@ -25,10 +25,7 @@ class ProductDetailScreen extends StatelessWidget {
         children: [
           AspectRatio(
             aspectRatio: 1.1,
-            child: Hero(
-              tag: 'product-${product.id}',
-              child: ProductImage(url: product.image),
-            ),
+            child: ProductImage(url: product.image),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
@@ -60,7 +57,9 @@ class ProductDetailScreen extends StatelessWidget {
                 Text(product.tagline,
                     style: const TextStyle(color: AppTheme.muted)),
                 const SizedBox(height: 20),
-                const _SectionTitle('Açıklama'),
+                const Text('Açıklama',
+                    style:
+                        TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 8),
                 Text(
                   product.description,
@@ -68,7 +67,9 @@ class ProductDetailScreen extends StatelessWidget {
                 ),
                 if (product.specs.isNotEmpty) ...[
                   const SizedBox(height: 22),
-                  const _SectionTitle('Özellikler'),
+                  const Text('Özellikler',
+                      style: TextStyle(
+                          fontSize: 17, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 10),
                   Wrap(
                     spacing: 8,
@@ -85,20 +86,12 @@ class ProductDetailScreen extends StatelessWidget {
       ),
       bottomNavigationBar: SafeArea(
         minimum: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-        child: _AddToCartButton(product: product),
+        child: FilledButton(
+          onPressed: () => cart.add(product),
+          child: const Text('Sepete Ekle'),
+        ),
       ),
     );
-  }
-}
-
-class _SectionTitle extends StatelessWidget {
-  final String text;
-  const _SectionTitle(this.text);
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(text,
-        style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700));
   }
 }
 
@@ -121,46 +114,13 @@ class _SpecTile extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(label.toUpperCase(),
-              style: const TextStyle(
-                  fontSize: 10, color: AppTheme.muted, letterSpacing: 0.5)),
+              style: const TextStyle(fontSize: 10, color: AppTheme.muted)),
           const SizedBox(height: 2),
           Text(value,
               style:
                   const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
         ],
       ),
-    );
-  }
-}
-
-/// Sepete ekle butonu: sepet değiştikçe içindeki adet bilgisi güncellenir.
-class _AddToCartButton extends StatelessWidget {
-  final Product product;
-  const _AddToCartButton({required this.product});
-
-  @override
-  Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: cart,
-      builder: (context, _) {
-        final qty = cart.quantityOf(product);
-        return FilledButton.icon(
-          onPressed: () {
-            cart.add(product);
-            ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(
-                SnackBar(
-                  content: Text('${product.name} sepete eklendi'),
-                  duration: const Duration(seconds: 1),
-                  behavior: SnackBarBehavior.floating,
-                ),
-              );
-          },
-          icon: const Icon(Icons.add_shopping_cart),
-          label: Text(qty == 0 ? 'Sepete Ekle' : 'Sepete Ekle ($qty)'),
-        );
-      },
     );
   }
 }

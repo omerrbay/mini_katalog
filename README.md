@@ -62,7 +62,7 @@ test/app_test.dart            # Model ve sepet testleri
 1. Flutter SDK'yı kurun: <https://docs.flutter.dev/get-started/install>
 2. Depoyu klonlayın:
    ```bash
-   git clone <repo-url>
+   git clone https://github.com/omerrbay/mini_katalog.git
    cd mini_katalog
    ```
 3. Bağımlılıkları yükleyin:
